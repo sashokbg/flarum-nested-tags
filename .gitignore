@@ -1,0 +1,17 @@
+/vendor
+composer.lock
+node_modules
+.DS_Store
+Thumbs.db
+.idea
+.vscode
+tests/.phpunit.cache
+tests/.phpunit.result.cache
+/tests/integration/tmp
+
+js/.pnp.*
+js/.yarn/*
+!js/.yarn/patches
+!js/.yarn/plugins
+!js/.yarn/releases
+!js/.yarn/versions

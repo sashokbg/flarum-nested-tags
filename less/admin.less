@@ -1,0 +1,5 @@
+// flarum/tags caps each tag row at 40px, which is enough for a tag and one
+// level of children. Rows with nested lists need to grow.
+.TagList--primary li.NestedTagsItem {
+  max-height: none;
+}

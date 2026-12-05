@@ -1,0 +1,12 @@
+kirilov-nested-tags:
+  admin:
+    settings:
+      max_depth_label: Maximum tag depth
+      max_depth_help: How many levels primary tags may be nested. 2 is the flarum/tags default.
+    tags:
+      too_deep_message: "Tags can be nested at most {max} levels deep. The order wasn't saved."
+
+  api:
+    missing_ancestor_tags_message: A discussion with a tag below the second level must also have all of that tag's parent tags.
+    parent_is_descendant_message: A tag can't be moved under itself or one of its own child tags.
+    too_deep_message: "Tags can be nested at most {max} levels deep."

@@ -1,0 +1,42 @@
+# Isolated test environment: `docker compose -f docker/compose.yml run --rm php composer test`
+name: nested-tags-test
+
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: flarum_test
+      MARIADB_USER: flarum
+      MARIADB_PASSWORD: flarum
+      MARIADB_ROOT_PASSWORD: root
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  php:
+    build: .
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    working_dir: /app
+    volumes:
+      - ..:/app
+      - composer-cache:/tmp/composer-cache
+    environment:
+      COMPOSER_CACHE_DIR: /tmp/composer-cache
+      COMPOSER_HOME: /tmp/composer-home
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: flarum_test
+      DB_USERNAME: flarum
+      DB_PASSWORD: flarum
+      DB_DRIVER: mysql
+      DB_PREFIX: ""
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  composer-cache:

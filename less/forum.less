@@ -1,0 +1,15 @@
+// flarum/tags indents every child tag in the sidebar by 10px (`.TagLinkButton.child`).
+// Indent each further level by the same step.
+.TagLinkButton.child {
+  &.NestedTagLink--depth3 {
+    margin-left: 20px;
+  }
+
+  &.NestedTagLink--depth4 {
+    margin-left: 30px;
+  }
+
+  &.NestedTagLink--depth5 {
+    margin-left: 40px;
+  }
+}

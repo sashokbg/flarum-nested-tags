@@ -1,0 +1,60 @@
+{
+    "name": "kirilov/flarum-nested-tags",
+    "description": "Adds a third level (and optionally deeper levels) to the Flarum tag hierarchy without modifying flarum/tags.",
+    "type": "flarum-extension",
+    "keywords": [
+        "flarum",
+        "tags",
+        "hierarchy",
+        "nested"
+    ],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Alexander Kirilov"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "flarum/core": "^2.0",
+        "flarum/tags": "^2.0"
+    },
+    "require-dev": {
+        "flarum/lang-english": "^2.0",
+        "flarum/testing": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Kirilov\\NestedTags\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Kirilov\\NestedTags\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "flarum-extension": {
+            "title": "Nested Tags",
+            "category": "feature",
+            "icon": {
+                "name": "fas fa-sitemap",
+                "backgroundColor": "#F28326",
+                "color": "#fff"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit -c tests/phpunit.integration.xml",
+        "test:setup": "@php tests/integration/setup.php"
+    },
+    "scripts-descriptions": {
+        "test": "Runs the integration tests.",
+        "test:setup": "Sets up a database for use with integration tests. Execute this only once."
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
