@@ -1,8 +1,10 @@
 import app from 'flarum/admin/app';
 
 import nestedTagsPage from './nestedTagsPage';
+import extendTagSelectionModal from '../common/extendTagSelectionModal';
 
 app.initializers.add('kirilov-nested-tags', () => {
+  extendTagSelectionModal();
   nestedTagsPage();
 
   app.registry.for('kirilov-nested-tags').registerSetting({

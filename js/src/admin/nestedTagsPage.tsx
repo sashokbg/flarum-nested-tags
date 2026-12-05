@@ -8,6 +8,7 @@ import tagIcon from 'ext:flarum/tags/common/helpers/tagIcon';
 import type Tag from 'ext:flarum/tags/common/models/Tag';
 
 import { primaryChildren } from '../common/utils/tagTree';
+import findVnode from '../common/utils/findVnode';
 
 type OrderNode = { id: string; children: OrderNode[] };
 
@@ -35,21 +36,6 @@ function tagItem(tag: Tag, level: number): Mithril.Children {
       {level < maxDepth() && <ol className="TagListItem-children TagList">{primaryChildren(tag).map((child) => tagItem(child, level + 1))}</ol>}
     </li>
   );
-}
-
-/** Finds a vnode by class in the tree `content()` returns. */
-function findVnode(vnode: any, className: string): any {
-  if (!vnode || typeof vnode !== 'object') return null;
-  if (Array.isArray(vnode)) {
-    for (const child of vnode) {
-      const found = findVnode(child, className);
-      if (found) return found;
-    }
-    return null;
-  }
-  if (typeof vnode.attrs?.className === 'string' && vnode.attrs.className.split(' ').includes(className)) return vnode;
-
-  return findVnode(vnode.children, className);
 }
 
 /** Reads the (nested) order back from the DOM after a drag. */

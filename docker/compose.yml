@@ -32,7 +32,7 @@ services:
       DB_DATABASE: flarum_test
       DB_USERNAME: flarum
       DB_PASSWORD: flarum
-      DB_DRIVER: mysql
+      DB_DRIVER: mariadb
       DB_PREFIX: ""
     depends_on:
       db:

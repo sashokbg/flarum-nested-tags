@@ -1,0 +1,15 @@
+// Tag selection modal: flarum/tags indents every child tag by 45px
+// (`.SelectTagListItem.child`). Indent each further level by 20px more.
+.SelectTagListItem.child {
+  &.NestedTagsSelect--depth3 {
+    padding-left: 65px;
+  }
+
+  &.NestedTagsSelect--depth4 {
+    padding-left: 85px;
+  }
+
+  &.NestedTagsSelect--depth5 {
+    padding-left: 105px;
+  }
+}
