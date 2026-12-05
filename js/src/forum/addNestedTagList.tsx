@@ -2,6 +2,7 @@ import app from 'flarum/forum/app';
 import { extend } from 'flarum/common/extend';
 import IndexSidebar from 'flarum/forum/components/IndexSidebar';
 import type ItemList from 'flarum/common/utils/ItemList';
+import classList from 'flarum/common/utils/classList';
 import type Mithril from 'mithril';
 import TagLinkButton from 'ext:flarum/tags/forum/components/TagLinkButton';
 import type Tag from 'ext:flarum/tags/common/models/Tag';
@@ -16,7 +17,7 @@ let requestedAllTags = false;
  * flarum/tags lists top-level tags, plus the current tag's children and
  * siblings, all with the same "child" indent. Here every level on the way to
  * the current tag is opened, each tag is indented by its depth, and the whole
- * path to the current tag is marked active. Secondary tags and the "More..."
+ * path to the current tag is highlighted. Secondary tags and the "More..."
  * link are left as flarum/tags adds them.
  */
 export default function addNestedTagList() {
@@ -44,7 +45,15 @@ export default function addNestedTagList() {
       // Between flarum/tags' separator (-12) and its secondary tags (-14).
       items.add(
         'tag' + tag.id(),
-        <TagLinkButton model={tag} params={params} active={path.includes(tag)} className={`NestedTagLink NestedTagLink--depth${level}`}>
+        <TagLinkButton
+          model={tag}
+          params={params}
+          // Only the current tag is "active": on phones the sidebar becomes a
+          // dropdown labelled with the first active item. Its ancestors look
+          // active through a class instead (forum.less).
+          active={tag === currentTag}
+          className={classList('NestedTagLink', `NestedTagLink--depth${level}`, { 'NestedTagLink--ancestor': tag !== currentTag && path.includes(tag) })}
+        >
           {tag.name()}
         </TagLinkButton>,
         -13

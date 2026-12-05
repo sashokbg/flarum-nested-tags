@@ -15,3 +15,50 @@
     margin-left: 40px;
   }
 }
+
+// The current tag's ancestors in the sidebar look like the active item
+// (core's sideNav.less: `li.active > a`, while the side nav is expanded),
+// without being marked active.
+@media @expand-side-nav {
+  .sideNav .TagLinkButton.NestedTagLink--ancestor {
+    color: var(--color, var(--primary-color));
+    font-weight: bold;
+  }
+}
+
+// Tag page hero on a child tag: "level1 / level2 / level3", the current tag
+// emphasised.
+.NestedTagsBreadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 10px;
+
+  &-ancestor,
+  &-separator {
+    font-size: 0.75em;
+    font-weight: normal;
+    color: inherit;
+    opacity: 0.75;
+  }
+
+  &-ancestor:hover {
+    opacity: 1;
+    text-decoration: none;
+  }
+
+  &-current {
+    font-size: 1.15em;
+    font-weight: bold;
+  }
+
+  // On phones (Flarum's own breakpoint, below 768px), keep only the current
+  // tag: the sidebar's tag list shows where it sits.
+  @media @phone {
+    &-ancestor,
+    &-separator {
+      display: none;
+    }
+  }
+}
